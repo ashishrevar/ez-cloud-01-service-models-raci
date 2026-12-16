@@ -1,0 +1,58 @@
+[
+  {
+    "id": "A",
+    "service": "Virtual machine hosting (EC2)",
+    "facts": "Customer selects Ubuntu ISO, patches kernel, and runs nginx.",
+    "network_control": "Customer security groups",
+    "incident": "Unpatched OpenSSL vulnerability on guest OS"
+  },
+  {
+    "id": "B",
+    "service": "Managed application runtime (App Runner / Elastic Beanstalk)",
+    "facts": "Customer pushes app code and configures API keys; provider patches host OS and Python runtime.",
+    "network_control": "Provider TLS termination + app routes",
+    "incident": "SQL injection in uploaded customer app code"
+  },
+  {
+    "id": "C",
+    "service": "Hosted file collaboration (Drive / SaaS Suite)",
+    "facts": "Provider runs storage, OS, and web UI; customer assigns user roles, external sharing rules, and DLP retention.",
+    "network_control": "Tenant sharing policy",
+    "incident": "Employee shares confidential folder to public link"
+  },
+  {
+    "id": "D",
+    "service": "Managed PostgreSQL RDS",
+    "facts": "Provider patches underlying hypervisor and Postgres engine binaries; customer configures security groups, IAM auth, and parameter ssl=on.",
+    "network_control": "Subnet NACL + SG 5432",
+    "incident": "Database port 5432 exposed to 0.0.0.0/0 by admin"
+  },
+  {
+    "id": "E",
+    "service": "Serverless Function URL (FaaS)",
+    "facts": "Provider manages Linux microVM lifecycle and OS patches; customer owns function IAM role, dependency packages, and input validation.",
+    "network_control": "Function resource policy",
+    "incident": "Over-privileged execution role with s3:* abused via SSRF"
+  },
+  {
+    "id": "F",
+    "service": "Object Storage with Customer-Managed KMS Key (SSE-KMS)",
+    "facts": "Provider enforces TLS transport and physical disk encryption; customer defines bucket policy and KMS key policy.",
+    "network_control": "VPC gateway endpoint",
+    "incident": "Bucket policy grants s3:GetObject to Principal *"
+  },
+  {
+    "id": "G",
+    "service": "Managed Kubernetes Control Plane (EKS)",
+    "facts": "Provider manages etcd and API server availability; customer manages PodSecurity, RBAC bindings, container images, and worker node OS (self-managed nodegroup).",
+    "network_control": "NetworkPolicy + SG",
+    "incident": "Privileged pod mounts host /var/run/docker.sock"
+  },
+  {
+    "id": "H",
+    "service": "SaaS CRM with Third-Party OAuth Marketplace App",
+    "facts": "Provider hosts multi-tenant CRM; customer tenant admin grants OAuth offline_access scope to an unvetted add-on.",
+    "network_control": "OAuth app allowlist",
+    "incident": "Third-party OAuth token exfiltrates tenant contacts"
+  }
+]
